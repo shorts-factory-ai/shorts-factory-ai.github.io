@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Shorts Factory AI</title>
+    <meta name="description" content="Política de Privacidade (PT-BR / EN-US) do aplicativo desktop Shorts Factory AI.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF0050;
+            --accent: #00f2fe;
+            --dark-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            background-image: radial-gradient(circle at 50% -20%, rgba(255, 0, 80, 0.15), transparent 50%);
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
+
+        .container { max-width: 880px; margin: 0 auto; padding: 48px 24px 80px; }
+
+        .lang-switcher {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .lang-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .lang-btn:hover {
+            border-color: var(--primary);
+            background: rgba(255, 0, 80, 0.12);
+        }
+
+        .policy-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 36px;
+        }
+
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .updated { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 24px; display: block; }
+        h2 { font-size: 1.15rem; font-weight: 700; margin-top: 24px; margin-bottom: 8px; color: var(--text-main); }
+        p, li { color: var(--text-muted); font-size: 0.96rem; }
+        p { margin-bottom: 12px; }
+        ul { margin-left: 20px; margin-bottom: 14px; }
+        li { margin-bottom: 6px; }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 0.88rem;
+        }
+        a.inline-link { color: var(--accent); text-decoration: none; }
+        a.inline-link:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-top: 16px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (max-width: 600px) {
+            .policy-card { padding: 24px 18px; }
+            h1 { font-size: 1.55rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Shorts Factory <span>AI</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Início</a>
+            <a href="suporte.html">Suporte</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="lang-switcher">
+            <a href="#pt-br" class="lang-btn">🇧🇷 Português (PT-BR)</a>
+            <a href="#en-us" class="lang-btn">🇺🇸 English (EN-US)</a>
+        </div>
+
+        <section id="pt-br" class="policy-card">
+            <h1>Política de Privacidade — Shorts Factory AI</h1>
+            <span class="updated">Última atualização: 2026</span>
+
+            <p>Esta Política de Privacidade descreve como o aplicativo desktop <strong>Shorts Factory AI</strong> (também conhecido como <em>Seletor TikTok</em>), desenvolvido por <strong>Jacson Arruda</strong>, coleta, utiliza e protege informações quando você utiliza o software no Windows.</p>
+
+            <h2>1. Processamento Local de Mídia e Projetos</h2>
+            <p>Todos os vídeos, imagens, áudios, roteiros, legendas e projetos criados ou editados no Shorts Factory AI são processados localmente no seu computador. O desenvolvedor não coleta, não acessa e não armazena seus arquivos de mídia em servidores próprios.</p>
+
+            <h2>2. Validação de Licença e Identificador de Hardware (HWID)</h2>
+            <p>Para verificar a autenticidade da sua licença de uso e evitar ativações não autorizadas, o aplicativo gera localmente um identificador técnico anônimo do dispositivo (hash criptográfico SHA-256 de informações de hardware — HWID) e o envia, juntamente com a chave de licença informada por você, via conexão segura HTTPS ao serviço de validação de licenças. Nenhum dado pessoal sensível (como nome, CPF, endereço ou arquivos pessoais) é coletado pelo aplicativo.</p>
+
+            <h2>3. Armazenamento Local de Configurações</h2>
+            <p>Preferências do aplicativo, templates, cache de modelos de IA e chaves de API opcionais inseridas por você são armazenados exclusivamente no seu computador (em <code>%LOCALAPPDATA%\Shorts Factory AI\Data</code> na versão Microsoft Store, ou na pasta local do aplicativo).</p>
+
+            <h2>4. Integrações Opcionais com Serviços de Terceiros</h2>
+            <p>Somente quando você configura suas próprias credenciais ou aciona explicitamente um recurso opcional, o aplicativo pode se conectar diretamente a serviços externos:</p>
+            <ul>
+                <li><strong>Google Gemini API</strong> — geração de imagens e textos utilizando a sua própria chave de API;</li>
+                <li><strong>Pixabay API e Epidemic Sound</strong> — busca de mídias e trilhas sonoras;</li>
+                <li><strong>Serviços de tradução (Google Translate / MyMemory)</strong> — tradução de tags e textos;</li>
+                <li><strong>YouTube e TikTok</strong> — consulta de referências públicas ou abertura/upload na sua própria conta pelo navegador local (o Shorts Factory AI não envia suas senhas ao desenvolvedor);</li>
+                <li><strong>Repositórios públicos (GitHub / Hugging Face / Google Drive)</strong> — download de modelos de IA para execução local.</li>
+            </ul>
+            <p>O uso desses serviços está sujeito às respectivas políticas de privacidade de cada provedor.</p>
+
+            <h2>5. Telemetria, Anúncios e Compartilhamento de Dados</h2>
+            <p>O Shorts Factory AI não coleta telemetria comportamental, não exibe anúncios de terceiros e não vende, aluga ou compartilha dados dos usuários com terceiros.</p>
+
+            <h2>6. Exclusão de Dados e Direitos do Usuário (LGPD)</h2>
+            <p>Você pode remover todos os dados locais a qualquer momento desinstalando o aplicativo e excluindo a pasta <code>%LOCALAPPDATA%\Shorts Factory AI</code>. Para solicitar a revogação ou exclusão de registros vinculados à sua chave de licença, entre em contato pelo e-mail abaixo.</p>
+
+            <h2>7. Contato</h2>
+            <p>
+                Site oficial: <a class="inline-link" href="https://shorts-factory-ai.github.io/">https://shorts-factory-ai.github.io/</a><br>
+                E-mail de suporte: <a class="inline-link" href="mailto:jacsonarrudasp@gmail.com">jacsonarrudasp@gmail.com</a>
+            </p>
+        </section>
+
+        <section id="en-us" class="policy-card">
+            <h1>Privacy Policy — Shorts Factory AI</h1>
+            <span class="updated">Last updated: 2026</span>
+
+            <p>This Privacy Policy explains how the <strong>Shorts Factory AI</strong> Windows desktop application, developed by <strong>Jacson Arruda</strong>, handles information when you use the software.</p>
+
+            <h2>1. Local Media &amp; Project Processing</h2>
+            <p>All videos, images, audio files, scripts, subtitles, and projects created or edited in Shorts Factory AI are processed locally on your computer. The developer does not collect, access, or store your media files on any remote server.</p>
+
+            <h2>2. License Validation &amp; Hardware Identifier (HWID)</h2>
+            <p>To verify your software license and prevent unauthorized use, the application locally computes an anonymous technical device identifier (a SHA-256 cryptographic hash of hardware attributes — HWID) and transmits it together with your license key over HTTPS to our license validation service. No sensitive personal data or personal files are collected by the application.</p>
+
+            <h2>3. Local Configuration Storage</h2>
+            <p>Application preferences, templates, local AI model caches, and any optional third-party API keys you configure are stored exclusively on your local machine (under <code>%LOCALAPPDATA%\Shorts Factory AI\Data</code> for the Microsoft Store version, or in the local app directory).</p>
+
+            <h2>4. Optional Third-Party Integrations</h2>
+            <p>Only when you configure your own API keys or explicitly trigger an optional feature, the app may connect directly to external services:</p>
+            <ul>
+                <li><strong>Google Gemini API</strong> — image and text generation using your own API key;</li>
+                <li><strong>Pixabay API &amp; Epidemic Sound</strong> — stock media and audio search;</li>
+                <li><strong>Translation services (Google Translate / MyMemory)</strong> — tag and text translation;</li>
+                <li><strong>YouTube &amp; TikTok</strong> — public reference lookup or local browser upload using your own account (Shorts Factory AI never transmits your account passwords to the developer);</li>
+                <li><strong>Public repositories (GitHub / Hugging Face / Google Drive)</strong> — downloading local AI models.</li>
+            </ul>
+            <p>Your use of these services is governed by each provider's own privacy policy.</p>
+
+            <h2>5. Telemetry, Advertising &amp; Data Sharing</h2>
+            <p>Shorts Factory AI does not collect behavioral telemetry, does not display third-party ads, and does not sell, rent, or share user data with third parties.</p>
+
+            <h2>6. Data Deletion &amp; User Rights</h2>
+            <p>You can remove all local data at any time by uninstalling the app and deleting <code>%LOCALAPPDATA%\Shorts Factory AI</code>. To request removal of records associated with your license key, contact us at the email below.</p>
+
+            <h2>7. Contact</h2>
+            <p>
+                Official website: <a class="inline-link" href="https://shorts-factory-ai.github.io/">https://shorts-factory-ai.github.io/</a><br>
+                Support email: <a class="inline-link" href="mailto:jacsonarrudasp@gmail.com">jacsonarrudasp@gmail.com</a>
+            </p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Shorts Factory AI — Jacson Arruda. Todos os direitos reservados / All rights reserved.</p>
+        </footer>
+    </main>
+</body>
+</html>
