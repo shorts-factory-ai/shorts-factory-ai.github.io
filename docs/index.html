@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seletor TikTok - Automação de Vídeos Virais</title>
+    <meta name="description" content="Crie vídeos para TikTok, Shorts e Reels automaticamente com Inteligência Artificial.">
+    <!-- Importando a fonte estilo CapCut -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF0050; /* Cor TikTok */
+            --accent: #00f2fe; /* Azul tecnológico para compor o gradiente */
+            --dark-bg: #050505; /* Fundo quase preto estilo CapCut */
+            --glass-bg: rgba(255, 255, 255, 0.03); /* Fundo de vidro */
+            --glass-border: rgba(255, 255, 255, 0.08); /* Borda do vidro */
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            /* Leve brilho radial no topo simulando iluminação */
+            background-image: radial-gradient(circle at 50% -20%, rgba(255, 0, 80, 0.15), transparent 50%);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Header Glass */
+        header { 
+            padding: 20px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; color: var(--text-main); }
+        .logo span { color: var(--primary); }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+        }
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 800; 
+            letter-spacing: -1px; 
+            margin-bottom: 24px; 
+            line-height: 1.1;
+        }
+        .hero p.subtitle { 
+            font-size: 1.25rem; 
+            color: var(--text-muted); 
+            max-width: 650px; 
+            margin: 0 auto 50px auto; 
+            font-weight: 300;
+        }
+        
+        /* Glass Panel (Checkout) */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 40px; 
+            border-radius: 24px; 
+            max-width: 440px; 
+            margin: 0 auto; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .glass-panel:hover { transform: translateY(-5px); border-color: rgba(255,0,80,0.3); }
+        
+        .glass-panel input {
+            width: 100%; 
+            padding: 14px 16px; 
+            margin-bottom: 20px; 
+            border-radius: 12px; 
+            border: 1px solid var(--glass-border); 
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .glass-panel input:focus { outline: none; border-color: var(--primary); }
+        
+        /* Botões Estilo Premium */
+        .btn-cta {
+            background: linear-gradient(135deg, var(--primary), #cc0040);
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+        .btn-cta:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 15px 25px -10px var(--primary); 
+            filter: brightness(1.1);
+        }
+        
+        .btn-download {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            box-shadow: none;
+        }
+        .btn-download:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+
+        /* Video Container */
+        .video-wrapper { padding: 0 20px; margin-bottom: 100px; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.8);
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* Features Bento Box */
+        .features { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 24px; 
+            margin-bottom: 100px; 
+        }
+        .feature-card { 
+            background: var(--glass-bg); 
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-5px); }
+        .feature-icon { font-size: 2rem; margin-bottom: 20px; display: inline-block; }
+        .feature-card h3 { font-size: 1.3rem; margin-bottom: 12px; font-weight: 600; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Screenshots */
+        .screenshots-section { margin-bottom: 100px; }
+        .screenshots-section h2 { text-align: center; margin-bottom: 50px; font-size: 2.5rem; }
+        .screenshot-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .screenshot-gallery figure { 
+            flex: 0 1 360px; 
+            border-radius: 16px; 
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            padding: 10px;
+            transition: transform 0.3s;
+        }
+        .screenshot-gallery figure:hover { transform: scale(1.02); border-color: var(--primary); }
+        .screenshot-gallery img { width: 100%; height: auto; border-radius: 8px; }
+        .screenshot-gallery figcaption { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 15px; padding-bottom: 5px; }
+
+        footer { text-align: center; padding: 40px; color: #555; font-size: 0.9rem; border-top: 1px solid var(--glass-border); }
+        
+        /* Helpers */
+        .text-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Seletor<span>TikTok</span></div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="suporte.html" target="_blank" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;">Suporte ao Cliente</a>
+            <a href="https://saffron-parsnip-expanse.ngrok-free.dev" class="btn-cta" style="background: rgba(0, 242, 254, 0.1); border: 1px solid var(--accent); color: var(--accent); width: auto; padding: 8px 16px; font-size: 0.9rem; box-shadow: none;" title="A versão Web utiliza compra de créditos separada">🌐 Versão Web</a>
+            <a href="https://github.com/Jacsonrn/Automatizador-Videos--Youtube--Tiktok-Distribui-o/releases/latest/download/Instalador_Seletor_Setup.exe" class="btn-cta btn-download" style="width: auto; padding: 8px 16px; font-size: 0.9rem; box-shadow: none;">📥 Baixar Versão Windows</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Crie Vídeos Virais<br>em Minutos</h1>
+            <p class="subtitle">
+                Automatize a edição, legendas e narração com Inteligência Artificial. 
+                Pare de perder horas editando e escale seus canais Dark.
+            </p>
+            
+            <div class="glass-panel">
+                <span class="text-label" style="text-align: left;">Digite seu e-mail para receber a licença:</span>
+                <input type="email" id="email-cliente" placeholder="seu@email.com">
+                
+                <span class="text-label" style="text-align: left;">Confirme seu e-mail:</span>
+                <input type="email" id="email-confirmacao" placeholder="confirme@email.com">
+                
+                <button id="btn-comprar" onclick="validarEComprar()" class="btn-cta">Assine Agora (R$ 19,90/Mês)</button>
+                <p id="msg-status" style="font-size: 0.8rem; color: #ff4d4d; margin-top: 15px; min-height: 20px;"></p>
+
+                <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--glass-border);">
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">Acesse a plataforma ou baixe o app:</p>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <a href="https://github.com/Jacsonrn/Automatizador-Videos--Youtube--Tiktok-Distribui-o/releases/latest/download/Instalador_Seletor_Setup.exe" class="btn-cta btn-download">
+                                📥 Baixar Versão Windows
+                            </a>
+                            <p style="font-size: 0.75rem; margin-top: 8px; color: #555;">Compatível com Windows 10/11</p>
+                        </div>
+                        <div>
+                            <a href="https://saffron-parsnip-expanse.ngrok-free.dev" class="btn-cta" style="background: rgba(0, 242, 254, 0.1); border: 1px solid var(--accent); color: var(--accent); box-shadow: none;">
+                                🌐 Usar Versão Web
+                            </a>
+                            <p style="font-size: 0.75rem; margin-top: 8px; color: #555;">A versão Web utiliza compra de créditos separada da licença Windows. Redes acadêmicas podem não abrir o site.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script src="checkout_integration.js"></script>
+            <script>
+                function validarEComprar() {
+                    const email = document.getElementById('email-cliente').value.trim();
+                    const confirmacao = document.getElementById('email-confirmacao').value.trim();
+                    
+                    if (email !== confirmacao) {
+                        document.getElementById('msg-status').innerText = "Os e-mails não coincidem. Por favor, verifique.";
+                        return;
+                    }
+                    document.getElementById('msg-status').innerText = "";
+                    iniciarCompra(); // Função do seu arquivo js
+                }
+            </script>
+        </section>
+    </div>
+
+    <section class="video-wrapper">
+        <div class="video-container">
+            <!-- SUBSTITUA PELO ID DO SEU VIDEO DO YOUTUBE -->
+            <iframe src="https://www.youtube.com/embed/BuyvU83u68o" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <span class="feature-icon">✂️</span>
+                <h3>Cortes Automáticos</h3>
+                <p>Detecta silêncios e remove partes chatas automaticamente. Mantém o ritmo acelerado que o algoritmo exige para viralizar.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🤖</span>
+                <h3>Narração IA</h3>
+                <p>Integração com serviços em nuvem para gerar vozes ultra-realistas. Crie conteúdo sem precisar gravar uma única palavra.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📝</span>
+                <h3>Legendas Dinâmicas</h3>
+                <p>Gera legendas estilo "Karaokê" ou palavra-por-palavra automaticamente, sincronizadas perfeitamente com o áudio.</p>
+            </div>
+        </section>
+
+        <section class="screenshots-section">
+            <h2>Poderoso e Intuitivo</h2>
+            <div class="screenshot-gallery">
+                <figure>
+                    <img src="screenshot_1.jpg.jpg" alt="Interface Principal">
+                    <figcaption>Interface limpa e focada em produtividade</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_2.jpg.jpg" alt="Banco de Mídia">
+                    <figcaption>Gerenciador de ativos e biblioteca de vídeos</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_3.jpg.jpg" alt="Extrator de Atores">
+                    <figcaption>Ferramentas avançadas de extração de cenas</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_4.jpg" alt="Interface no modo White">
+                    <figcaption>Interface no modo White</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_5.jpg" alt="Ferramenta de cortes automáticos de IA">
+                    <figcaption>Ferramenta de cortes automáticos de IA</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_6.jpg" alt="Ferramenta de auto poster para Youtube e Tiktok">
+                    <figcaption>Auto poster em massa para Youtube e Tiktok, com agendamento</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section style="text-align: center; margin-bottom: 80px; padding: 50px 30px; background: var(--glass-bg); border-radius: 24px; border: 1px solid var(--glass-border);">
+            <h2 style="margin-bottom: 15px; font-size: 2rem;">Comece a usar o Seletor</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Escolha entre baixar o Instalador para Windows ou usar nossa nova Plataforma Web direto no navegador.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+                <div style="flex: 1; min-width: 250px; max-width: 350px;">
+                    <a href="https://github.com/Jacsonrn/Automatizador-Videos--Youtube--Tiktok-Distribui-o/releases/latest/download/Instalador_Seletor_Setup.exe" class="btn-cta btn-download" style="width: 100%; padding: 16px 20px;">
+                        📥  Baixar Versão Windows
+                    </a>
+                    <p style="font-size: 0.75rem; margin-top: 15px; color: #555;">Requer Windows 10 ou 11</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; max-width: 350px;">
+                    <a href="https://saffron-parsnip-expanse.ngrok-free.dev" class="btn-cta" style="width: 100%; padding: 16px 20px; background: rgba(0, 242, 254, 0.1); border: 1px solid var(--accent); color: var(--accent); box-shadow: none;">
+                        🌐 Usar Versão Web
+                    </a>
+                    <p style="font-size: 0.75rem; margin-top: 15px; color: #555;">A versão Web utiliza compra de créditos separada da licença Windows. Redes acadêmicas podem não abrir o site.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 60px 20px 40px;">
+            <div style="background: rgba(255, 255, 255, 0.03); padding: 25px 40px; border-radius: 16px; border: 1px solid var(--glass-border); display: inline-flex; flex-direction: column; align-items: center; gap: 15px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);">
+                <p style="color: var(--text-main); font-size: 0.95rem; margin: 0;">Desenvolvido por <strong style="color: var(--accent);">Jacson Arruda</strong></p>
+                <a href="https://www.linkedin.com/in/jacsonrn" target="_blank" style="background: #0077b5; color: white; text-decoration: none; padding: 10px 24px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s, filter 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.filter='brightness(1.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.filter='brightness(1)'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    Conectar no LinkedIn
+                </a>
+            </div>
+            
+            <div style="margin-top: 10px; text-align: center;">
+                <p>&copy; 2024 Seletor TikTok. Todos os direitos reservados.</p>
+                <p style="margin-top: 10px; font-size: 0.75rem;">Este software não é afiliado ao TikTok/ByteDance.</p>
+                <p style="margin-top: 12px; font-size: 0.8rem;"><a href="privacidade.html" style="color: var(--accent); text-decoration: none;">Política de Privacidade / Privacy Policy</a></p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
