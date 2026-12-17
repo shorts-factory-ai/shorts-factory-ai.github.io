@@ -516,17 +516,24 @@ header {
 /* Screenshots */
 .screenshot-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
     gap: 24px;
 }
 
 .screenshot-gallery figure {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--glass-border);
     background: var(--surface);
-    padding: 10px;
+    padding: 12px;
     transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.screenshot-gallery figure.screenshot-featured {
+    grid-column: span 3;
 }
 
 .screenshot-gallery figure:hover {
@@ -539,14 +546,15 @@ header {
     height: auto;
     display: block;
     border-radius: 10px;
+    background: #f5f5f5;
 }
 
 .screenshot-gallery figcaption {
     text-align: center;
     color: var(--text-muted);
     font-size: 0.86rem;
-    margin-top: 12px;
-    padding: 0 6px 4px;
+    margin-top: auto;
+    padding: 12px 6px 4px;
 }
 
 /* Download Banner */
@@ -722,6 +730,13 @@ footer {
     }
     .steps-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .screenshot-gallery {
+        grid-template-columns: 1fr;
+    }
+    .screenshot-gallery figure,
+    .screenshot-gallery figure.screenshot-featured {
+        grid-column: span 1;
     }
 }
 
